@@ -4,12 +4,12 @@
   "description": "JavaScript barcode generator supporting over 100 types and standards.",
   "type": "module",
   "exports": {
-    "types": "./dist/bwip-js-gen.d.ts",
+    "types": "./dist/bwip-js-gen.d.mts",
     "import": "./dist/bwip-js-gen.mjs"
   },
   "main": "./dist/bwip-js-gen.mjs",
   "module": "./dist/bwip-js-gen.mjs",
-  "types": "./dist/bwip-js-gen.d.ts",
+  "types": "./dist/bwip-js-gen.d.mts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
