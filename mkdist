@@ -430,6 +430,34 @@ nodejstypes | sed -E '/\/\/ platform-specific exports/r /dev/stdin' src/bwip-js.
 reactnvtypes | sed -E '/\/\/ platform-specific exports/r /dev/stdin' src/bwip-js.d.ts > dist/bwip-js-rn.d.ts
 drawingtypes | sed -E '/\/\/ platform-specific exports/r /dev/stdin' src/bwip-js.d.ts > dist/bwip-js-gen.d.ts
 
+# The generic ESM default exports the raw data helper. The named raw export is
+# an encoder, just like all the other named symbologies.
+{
+    sed '/\/\/ platform-specific exports/,$d' src/bwip-js.d.ts
+    cat <<'EOF'
+    export function fixupOptions<T extends Partial<RenderOptions>>(opts: T): T;
+}
+export default BwipJs;
+
+export type BwippOptions = BwipJs.BwippOptions;
+export type RenderOptions = BwipJs.RenderOptions;
+export type RawOptions = BwipJs.RawOptions;
+export type SymbolDesc = BwipJs.SymbolDesc;
+export type DrawingContext<T> = BwipJs.DrawingContext<T>;
+
+export const toSVG: typeof BwipJs.toSVG;
+export const render: typeof BwipJs.render;
+export const loadFont: typeof BwipJs.loadFont;
+export const drawingSVG: typeof BwipJs.drawingSVG;
+export const symbolList: typeof BwipJs.symbolList;
+export const BWIPJS_VERSION: typeof BwipJs.BWIPJS_VERSION;
+export const BWIPP_VERSION: typeof BwipJs.BWIPP_VERSION;
+
+type EncoderOptions = Omit<RenderOptions, 'bcid'> & { bcid?: string };
+EOF
+    drawingtypes | sed -e '/^$/d' -e 's/^    //' -e 's/opts: RenderOptions/opts: EncoderOptions/'
+} > dist/bwip-js-gen.d.mts
+
 ## Fix up the node d.ts file to include the node types
 function fixupnodetypes {
 (
